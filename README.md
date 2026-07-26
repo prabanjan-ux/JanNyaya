@@ -43,7 +43,7 @@
 
 ## 🔍 Overview
 
-**JanNyaya** (जनन्याय) is an enterprise-grade, end-to-end Legal AI Intelligence Platform designed to parse, simplify, structure, and query complex Indian legal documents—including court judgments, contracts, FIRs, deeds, acts, and statutes.
+**JanNyaya** is an enterprise-grade, end-to-end Legal AI Intelligence Platform designed to parse, simplify, structure, and query complex Indian legal documents—including court judgments, contracts, FIRs, deeds, acts, and statutes.
 
 By bridging complex legalese and everyday language, JanNyaya empowers citizens, lawyers, paralegals, and legal researchers with:
 - **Instant Plain-Language Simplifications** with zero loss of legal intent.
