@@ -1,0 +1,58 @@
+.panel {
+    background: linear-gradient(160deg, var(--surface-raised), var(--gold-pale) 220%);
+    border: 1px solid var(--parchment-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-6);
+}
+
+.header {
+    margin-bottom: var(--space-4);
+}
+
+.badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--gold-pale);
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-2);
+}
+
+.header h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--ink);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-4);
+}
+
+.row {
+    padding: var(--space-3);
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--parchment-border);
+}
+
+.rowLabel {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+}
+
+.rowValue {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--ink);
+    font-weight: 500;
+}

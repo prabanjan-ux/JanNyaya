@@ -1,0 +1,114 @@
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    background: var(--surface-raised);
+    border: 1px solid var(--parchment-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-5);
+    min-height: 480px;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+}
+
+.searchWrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface-sunken);
+    border-radius: var(--radius-full);
+    color: var(--ink-muted);
+    flex: 1;
+    min-width: 180px;
+}
+
+.searchInput {
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 0.85rem;
+    color: var(--ink);
+    width: 100%;
+}
+
+.zoomControls {
+    display: flex;
+    gap: var(--space-1);
+}
+
+.zoomBtn {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-sunken);
+    color: var(--ink-mid);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--duration-fast) var(--ease-out);
+}
+
+.zoomBtn:hover {
+    background: var(--gold-pale);
+    color: var(--gold);
+}
+
+.filterRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.chip {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    background: var(--surface-sunken);
+    color: var(--ink-soft);
+    border: 1px solid transparent;
+    transition: all var(--duration-fast) var(--ease-out);
+}
+
+.chipRelation {
+    color: var(--cobalt);
+}
+
+.chipActive {
+    background: var(--gold-pale);
+    border-color: var(--gold-light);
+    color: var(--ink);
+}
+
+.clearChip {
+    font-size: 0.72rem;
+    color: var(--crimson);
+    text-decoration: underline;
+    padding: 4px 6px;
+}
+
+.canvasWrap {
+    flex: 1;
+    min-height: 420px;
+    border-radius: var(--radius-md);
+    background: var(--surface-sunken);
+    overflow: hidden;
+    position: relative;
+}
+
+.emptyGraph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 420px;
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+}

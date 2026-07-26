@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>JanNyaya Simplification Tester</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 40px;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            color: #1f2937;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+        }
+
+        textarea {
+            width: 100%;
+            height: 250px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th,
+        table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        table th {
+            background: #1976d2;
+            color: white;
+        }
+
+        .chunk {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #125ea8;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>JanNyaya Simplification Engine Test</h1>
+
+    <input type="file" id="file">
+
+    <button onclick="uploadFile()">
+        Upload
+    </button>
+
+    <div class="card">
+
+        <h2>Document Information</h2>
+
+        <div id="documentInfo"></div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Extracted Text</h2>
+
+        <textarea id="rawText"></textarea>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Cleaned Text</h2>
+
+        <textarea id="cleanText"></textarea>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Chunks</h2>
+
+        <div id="chunks"></div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Simplified Chunks</h2>
+
+        <div id="simplifiedChunks"></div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Final Simplified Document</h2>
+
+        <textarea id="finalText"></textarea>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Legal Vocabulary</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Term</th>
+
+                    <th>Meaning</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="vocabTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Warnings</h2>
+
+        <ul id="warnings"></ul>
+
+    </div>
+
+    <script>
+
+        async function uploadFile() {
+
+            const file = document.getElementById("file").files[0];
+
+            if (!file) {
+
+                alert("Choose a file");
+
+                return;
+
+            }
+
+            const formData = new FormData();
+
+            formData.append("file", file);
+
+            const response = await fetch("http://127.0.0.1:5000/upload", {
+
+                method: "POST",
+
+                body: formData
+
+            });
+
+            const data = await response.json();
+
+            //------------------------------------
+            // Document Info
+            //------------------------------------
+
+            document.getElementById("documentInfo").innerHTML = `
+
+<b>Name:</b> ${data.raw_document.file_name}<br>
+<b>Type:</b> ${data.raw_document.file_type}<br>
+<b>Pages:</b> ${data.raw_document.total_pages}
+
+`;
+
+            //------------------------------------
+            // Raw Text
+            //------------------------------------
+
+            let raw = "";
+
+            data.raw_document.pages.forEach(p => {
+
+                raw += `Page ${p.page_number}\n\n`;
+
+                raw += p.text + "\n\n";
+
+            });
+
+            document.getElementById("rawText").value = raw;
+
+            //------------------------------------
+            // Clean Text
+            //------------------------------------
+
+            let clean = "";
+
+            data.cleaned_document.pages.forEach(p => {
+
+                clean += `Page ${p.page_number}\n\n`;
+
+                clean += p.cleaned_text + "\n\n";
+
+            });
+
+            document.getElementById("cleanText").value = clean;
+
+            //------------------------------------
+            // Chunks
+            //------------------------------------
+
+            let chunkHtml = "";
+
+            data.enriched_document.chunks.forEach(chunk => {
+
+                chunkHtml += `
+
+<div class="chunk">
+
+<h3>Chunk ${chunk.chunk_id}</h3>
+
+<b>Section:</b> ${chunk.section_title}<br>
+<b>Type:</b> ${chunk.document_type}<br>
+<b>Pages:</b> ${chunk.page_numbers}<br><br>
+
+<pre>${chunk.text}</pre>
+
+</div>
+
+`;
+
+            });
+
+            document.getElementById("chunks").innerHTML = chunkHtml;
+
+            //------------------------------------
+            // Simplified Chunks
+            //------------------------------------
+
+            let simpleHtml = "";
+
+            data.simplified_chunks.forEach(chunk => {
+
+                simpleHtml += `
+
+<div class="chunk">
+
+<h3>Chunk ${chunk.chunk_id}</h3>
+
+<p>${chunk.simplified_text}</p>
+
+<b>Legal Terms</b>
+
+<ul>
+
+${chunk.legal_terms.map(t => `<li><b>${t.term}</b> - ${t.meaning}</li>`).join("")}
+
+</ul>
+
+</div>
+
+`;
+
+            });
+
+            document.getElementById("simplifiedChunks").innerHTML = simpleHtml;
+
+            //------------------------------------
+            // Final Document
+            //------------------------------------
+
+            document.getElementById("finalText").value = data.final_output.simplified_text;
+
+            //------------------------------------
+            // Vocabulary
+            //------------------------------------
+
+            let vocab = "";
+
+            data.vocab.forEach(term => {
+
+                vocab += `
+
+<tr>
+
+<td>${term.term}</td>
+
+<td>${term.meaning}</td>
+
+</tr>
+
+`;
+
+            });
+
+            document.getElementById("vocabTable").innerHTML = vocab;
+
+            //------------------------------------
+            // Warnings
+            //------------------------------------
+
+            let warnings = "";
+
+            data.final_output.warnings.forEach(w => {
+
+                warnings += `<li>${w}</li>`;
+
+            });
+
+            document.getElementById("warnings").innerHTML = warnings;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

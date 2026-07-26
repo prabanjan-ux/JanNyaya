@@ -1,0 +1,117 @@
+.panel {
+    background: var(--surface-raised);
+    border: 1px solid var(--parchment-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-5);
+    color: var(--ink);
+}
+
+.toggle h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    text-align: left;
+}
+
+.subtitle {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-top: 2px;
+}
+
+.body {
+    overflow: hidden;
+    padding: 0 var(--space-5) var(--space-5);
+}
+
+.searchWrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface-sunken);
+    border-radius: var(--radius-full);
+    color: var(--ink-muted);
+    margin-bottom: var(--space-4);
+}
+
+.searchInput {
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 0.85rem;
+    color: var(--ink);
+    width: 100%;
+}
+
+.chunkList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-height: 560px;
+    overflow-y: auto;
+    padding-right: var(--space-2);
+}
+
+.chunkCard {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--parchment-border);
+    background: var(--surface);
+    transition: border-color var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+}
+
+.chunkCardActive {
+    border-color: var(--gold);
+    box-shadow: var(--shadow-gold);
+}
+
+.chunkHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-2);
+}
+
+.sectionTitle {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.pageTag {
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+}
+
+.chunkText {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    white-space: pre-wrap;
+}
+
+.highlight {
+    background: color-mix(in srgb, var(--mark-color) 16%, transparent);
+    color: var(--ink);
+    border-bottom: 1.5px solid var(--mark-color);
+    padding: 0 2px;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.highlight:hover {
+    background: color-mix(in srgb, var(--mark-color) 28%, transparent);
+}

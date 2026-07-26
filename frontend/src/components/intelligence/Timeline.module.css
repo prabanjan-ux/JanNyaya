@@ -1,0 +1,125 @@
+.panel {
+    background: var(--surface-raised);
+    border: 1px solid var(--parchment-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-5);
+    max-height: 480px;
+    overflow-y: auto;
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: var(--space-4);
+}
+
+.empty {
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+}
+
+.track {
+    display: flex;
+    flex-direction: column;
+}
+
+.eventRow {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 14px;
+    flex-shrink: 0;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: var(--radius-full);
+    background: var(--parchment-border);
+    margin-top: 6px;
+    transition: background var(--duration-fast) var(--ease-out);
+}
+
+.dotActive {
+    background: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-pale);
+}
+
+.line {
+    flex: 1;
+    width: 1.5px;
+    background: var(--parchment-border);
+    margin: 2px 0;
+}
+
+.eventCard {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-3);
+    transition: background var(--duration-fast) var(--ease-out);
+}
+
+.eventCard:hover {
+    background: var(--surface-sunken);
+}
+
+.eventCardActive {
+    background: var(--gold-pale);
+}
+
+.eventDate {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+}
+
+.eventTitle {
+    font-size: 0.86rem;
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.eventDetail {
+    overflow: hidden;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    padding-top: var(--space-1);
+}
+
+.relTag {
+    display: inline-block;
+    font-size: 0.68rem;
+    color: var(--cobalt);
+    background: rgba(26,74,138,0.08);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    margin-top: 4px;
+}
+
+.entityTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: var(--space-2);
+}
+
+.entityTag {
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    background: var(--surface-sunken);
+    color: var(--ink-soft);
+}
